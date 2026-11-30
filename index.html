@@ -2,785 +2,1544 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>PetNest - Trusted Pet Hosting</title>
 
-    <meta
-        name="description"
-        content="PetNest - Find trusted pet-friendly home stays."
-    >
+    <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
 
-    <title>PetNest — Trusted Pet Home Stays</title>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <!-- Leaflet map -->
-    <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIINfQ3QbQv+W4VwM8x7eZ7j2hQxq6xQx6Y="
-        crossorigin=""
-    >
+        html {
+            scroll-behavior: smooth;
+        }
 
-    <!-- Application CSS -->
-    <link rel="stylesheet" href="navbar.css">
-    <link rel="stylesheet" href="style.css">
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f9f7;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           VARIABLES
+        ========================================================= */
+
+        :root {
+            --green: #2f7d4a;
+            --dark-green: #205b35;
+            --light-green: #eaf6ed;
+            --cream: #fffaf1;
+            --orange: #f59e0b;
+            --red: #dc3545;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light-gray: #e5e7eb;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 18px;
+        }
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            height: 72px;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--light-green);
+            font-size: 23px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: #f2f4f3;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--red);
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* =========================================================
+           BUTTONS
+        ========================================================= */
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-green);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--green);
+            border: 1px solid var(--green);
+        }
+
+        .btn-outline:hover {
+            background: var(--light-green);
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-small {
+            padding: 9px 14px;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 570px;
+            padding: 80px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(20, 65, 38, 0.76),
+                    rgba(20, 65, 38, 0.76)
+                ),
+                linear-gradient(120deg, #dcefe0, #fff5df);
+
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 14px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 70px);
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 570px;
+            opacity: 0.92;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons .btn-primary {
+            background: white;
+            color: var(--dark-green);
+        }
+
+        .hero-buttons .btn-primary:hover {
+            background: #f1f5f2;
+        }
+
+        .hero-buttons .btn-outline {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        /* =========================================================
+           SEARCH CARD
+        ========================================================= */
+
+        .search-card {
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+        }
+
+        .search-card h2 {
+            margin-bottom: 5px;
+        }
+
+        .search-card > p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: #374151;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d7dce0;
+            border-radius: 9px;
+            outline: none;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(47,125,74,0.12);
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .search-btn {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        /* =========================================================
+           SECTIONS
+        ========================================================= */
+
+        section {
+            padding: 85px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+        }
+
+        /* =========================================================
+           HOW IT WORKS
+        ========================================================= */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .step-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 18px;
+            background: var(--light-green);
+            font-size: 30px;
+        }
+
+        .step h3 {
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: var(--gray);
+        }
+
+        /* =========================================================
+           HOST SECTION
+        ========================================================= */
+
+        .host-section {
+            background: var(--cream);
+        }
+
+        .filter-bar {
+            background: white;
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-bar .form-control {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .results-count {
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .host-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .host-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.25s;
+        }
+
+        .host-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .host-image {
+            height: 210px;
+            background: linear-gradient(135deg, #d9eee0, #fcebd1);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 75px;
+            position: relative;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+
+            background: rgba(255,255,255,0.95);
+            font-size: 20px;
+        }
+
+        .favorite-btn.active {
+            color: #e11d48;
+        }
+
+        .host-info {
+            padding: 20px;
+        }
+
+        .host-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .host-name {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .rating {
+            color: #d97706;
+            white-space: nowrap;
+        }
+
+        .host-location {
+            color: var(--gray);
+            font-size: 14px;
+            margin: 5px 0 12px;
+        }
+
+        .host-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: var(--light-green);
+            color: var(--dark-green);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .host-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .price strong {
+            font-size: 20px;
+        }
+
+        .price span {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           BECOME HOST
+        ========================================================= */
+
+        .become-host {
+            background: var(--green);
+            color: white;
+        }
+
+        .become-host-container {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .become-host h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .become-host p {
+            opacity: 0.9;
+        }
+
+        .host-form {
+            background: white;
+            color: var(--dark);
+            padding: 28px;
+            border-radius: 20px;
+        }
+
+        /* =========================================================
+           BOOKINGS
+        ========================================================= */
+
+        .booking-section {
+            background: #f7f9f7;
+        }
+
+        .booking-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .booking-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .booking-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .booking-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 15px;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--gray);
+            margin: 8px 0 20px;
+        }
+
+        /* =========================================================
+           MODAL
+        ========================================================= */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+
+            background: rgba(0,0,0,0.55);
+
+            display: none;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            border: none;
+            background: #f3f4f6;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .profile-hero {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--light-green);
+            font-size: 55px;
+        }
+
+        .profile-hero h2 {
+            margin-top: 12px;
+        }
+
+        .profile-details {
+            background: #f8faf8;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        .toast-container {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 5000;
+
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: #1f2937;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+
+            animation: toastIn 0.3s ease;
+            max-width: 340px;
+        }
+
+        .toast.success {
+            border-left: 5px solid #22c55e;
+        }
+
+        .toast.error {
+            border-left: 5px solid #ef4444;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            background: #183b25;
+            color: white;
+            padding: 50px 20px 25px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #cbd5cf;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links button {
+            border: none;
+            background: none;
+            color: #cbd5cf;
+            padding: 0;
+        }
+
+        .footer-links button:hover {
+            color: white;
+        }
+
+        .copyright {
+            max-width: 1200px;
+            margin: 35px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            color: #b8c8bd;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+
+                background: white;
+                padding: 20px;
+
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+
+                box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: flex;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .steps,
+            .host-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .become-host-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .nav-actions .btn {
+                display: none;
+            }
+
+            .hero {
+                padding: 60px 15px;
+            }
+
+            section {
+                padding: 60px 15px;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps,
+            .host-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 30px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- =========================
-         BACKGROUND
-    ========================== -->
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
 
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-    <div class="ambient ambient-three"></div>
+    <header>
+        <nav class="navbar">
 
-
-    <!-- =========================
-         NAVBAR
-    ========================== -->
-
-    <header class="navbar" id="navbar">
-
-        <div class="nav-container">
-
-            <a href="#home" class="brand">
-                <span class="brand-mark">🐾</span>
-
-                <span>
-                    <strong>PetNest</strong>
-                    <small>Stay. Safe. Loved.</small>
-                </span>
+            <a href="#home" class="logo">
+                <span class="logo-icon">🐾</span>
+                PetNest
             </a>
 
+            <ul class="nav-links" id="navLinks">
+                <li>
+                    <a href="#home">Home</a>
+                </li>
 
-            <button
-                class="mobile-menu-button"
-                id="mobileMenuButton"
-                type="button"
-                aria-label="Open navigation"
-            >
-                ☰
-            </button>
+                <li>
+                    <a href="#hosts">Find a Host</a>
+                </li>
 
+                <li>
+                    <a href="#how-it-works">How It Works</a>
+                </li>
 
-            <nav class="nav-links" id="navLinks">
+                <li>
+                    <a href="#become-host">Become a Host</a>
+                </li>
 
-                <a href="#explore">
-                    Explore
-                </a>
+                <li>
+                    <a href="#bookings">My Bookings</a>
+                </li>
+            </ul>
 
-                <a href="#how-it-works">
-                    How it works
-                </a>
-
-                <a href="#safety">
-                    Safety
-                </a>
-
-                <a href="#map-section">
-                    Map
-                </a>
+            <div class="nav-actions">
 
                 <button
-                    class="nav-host-button"
-                    id="openHostButton"
-                    type="button"
+                    class="icon-btn"
+                    id="notificationBtn"
+                    title="Notifications"
                 >
-                    Become a host
+                    🔔
+                    <span class="notification-dot"></span>
                 </button>
 
-            </nav>
+                <button
+                    class="btn btn-primary"
+                    onclick="scrollToSection('become-host')"
+                >
+                    Become a Host
+                </button>
 
-        </div>
+                <button
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    title="Menu"
+                >
+                    ☰
+                </button>
 
+            </div>
+
+        </nav>
     </header>
 
 
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
 
     <main>
 
-        <!-- =========================
-             HERO
-        ========================== -->
-
         <section class="hero" id="home">
 
-            <div class="hero-content">
+            <div class="hero-container">
 
-                <div class="hero-badge">
-                    <span class="pulse-dot"></span>
-                    Trusted pet stays near you
+                <div class="hero-content">
+
+                    <span class="hero-badge">
+                        🐶 Trusted homes for happy pets
+                    </span>
+
+                    <h1>
+                        A better home
+                        for your best friend.
+                    </h1>
+
+                    <p>
+                        Find caring, verified pet hosts who will treat
+                        your furry friend like family while you're away.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="scrollToSection('hosts')"
+                        >
+                            Find a Pet Host
+                        </button>
+
+                        <button
+                            class="btn btn-outline"
+                            onclick="scrollToSection('become-host')"
+                        >
+                            Become a Host
+                        </button>
+
+                    </div>
+
                 </div>
-
-
-                <h1>
-                    A better place
-                    <span>for your pet</span>
-                    to stay.
-                </h1>
-
-
-                <p class="hero-description">
-                    Find caring pet-loving hosts who can give your
-                    companion a comfortable home while you're away.
-                </p>
 
 
                 <!-- SEARCH -->
 
-                <form class="search-panel" id="searchForm">
+                <div class="search-card">
 
-                    <div class="search-field">
+                    <h2>Find a Pet Host</h2>
 
-                        <label for="searchLocation">
-                            Location
-                        </label>
+                    <p>
+                        Tell us what your pet needs.
+                    </p>
 
-                        <div class="input-wrapper">
+                    <form id="searchForm">
 
-                            <span class="input-icon">
-                                📍
-                            </span>
+                        <div class="form-group">
+                            <label for="searchLocation">
+                                Location
+                            </label>
 
                             <input
                                 type="text"
                                 id="searchLocation"
-                                placeholder="City, area or neighbourhood"
-                                autocomplete="off"
+                                class="form-control"
+                                placeholder="e.g. Pune"
+                            >
+                        </div>
+
+                        <div class="search-grid">
+
+                            <div class="form-group">
+
+                                <label for="checkIn">
+                                    Check-in
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="checkIn"
+                                    class="form-control"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="checkOut">
+                                    Check-out
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="checkOut"
+                                    class="form-control"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="search-grid">
+
+                            <div class="form-group">
+
+                                <label for="petType">
+                                    Pet Type
+                                </label>
+
+                                <select
+                                    id="petType"
+                                    class="form-control"
+                                >
+                                    <option value="">
+                                        Any pet
+                                    </option>
+
+                                    <option value="Dog">
+                                        🐶 Dog
+                                    </option>
+
+                                    <option value="Cat">
+                                        🐱 Cat
+                                    </option>
+
+                                    <option value="Bird">
+                                        🐦 Bird
+                                    </option>
+
+                                    <option value="Rabbit">
+                                        🐰 Rabbit
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="maxBudget">
+                                    Maximum / Day
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="maxBudget"
+                                    class="form-control"
+                                    placeholder="₹1000"
+                                    min="0"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary search-btn"
+                        >
+                            🔍 Search Hosts
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             HOW IT WORKS
+        ====================================================== -->
+
+        <section id="how-it-works">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <h2>
+                        How PetNest Works
+                    </h2>
+
+                    <p>
+                        A simple and trusted way to find a loving
+                        temporary home for your pet.
+                    </p>
+
+                </div>
+
+
+                <div class="steps">
+
+                    <div class="step">
+
+                        <div class="step-icon">
+                            🔎
+                        </div>
+
+                        <h3>
+                            Find a Host
+                        </h3>
+
+                        <p>
+                            Search for trusted pet lovers
+                            in your preferred location.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <div class="step-icon">
+                            🐾
+                        </div>
+
+                        <h3>
+                            Meet & Book
+                        </h3>
+
+                        <p>
+                            Check their profile, pricing,
+                            experience and book your stay.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <div class="step-icon">
+                            ❤️
+                        </div>
+
+                        <h3>
+                            Relax
+                        </h3>
+
+                        <p>
+                            Enjoy peace of mind knowing
+                            your pet is being cared for.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             HOSTS
+        ====================================================== -->
+
+        <section
+            class="host-section"
+            id="hosts"
+        >
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <h2>
+                        Trusted Pet Hosts
+                    </h2>
+
+                    <p>
+                        Find a caring host that matches
+                        your pet's needs.
+                    </p>
+
+                </div>
+
+
+                <div class="filter-bar">
+
+                    <input
+                        type="text"
+                        id="filterLocation"
+                        class="form-control"
+                        placeholder="Filter by location..."
+                    >
+
+                    <select
+                        id="filterPet"
+                        class="form-control"
+                    >
+
+                        <option value="">
+                            All pet types
+                        </option>
+
+                        <option value="Dog">
+                            🐶 Dog
+                        </option>
+
+                        <option value="Cat">
+                            🐱 Cat
+                        </option>
+
+                        <option value="Bird">
+                            🐦 Bird
+                        </option>
+
+                        <option value="Rabbit">
+                            🐰 Rabbit
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="filterSort"
+                        class="form-control"
+                    >
+
+                        <option value="recommended">
+                            Recommended
+                        </option>
+
+                        <option value="priceLow">
+                            Price: Low to High
+                        </option>
+
+                        <option value="priceHigh">
+                            Price: High to Low
+                        </option>
+
+                        <option value="rating">
+                            Highest Rated
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        class="btn btn-outline"
+                        onclick="resetFilters()"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="results-count"
+                    id="resultsCount"
+                ></div>
+
+
+                <div
+                    class="host-grid"
+                    id="hostGrid"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             BECOME HOST
+        ====================================================== -->
+
+        <section
+            class="become-host"
+            id="become-host"
+        >
+
+            <div class="become-host-container">
+
+                <div>
+
+                    <h2>
+                        Open your home to a pet.
+                    </h2>
+
+                    <p>
+                        Love animals? Become a PetNest host and
+                        provide a safe, caring home for pets while
+                        earning extra income.
+                    </p>
+
+                </div>
+
+
+                <div class="host-form">
+
+                    <h2>
+                        Become a Host
+                    </h2>
+
+                    <p style="color:#6b7280; margin-bottom:20px;">
+                        Create your host profile.
+                    </p>
+
+
+                    <form id="hostForm">
+
+                        <div class="form-group">
+
+                            <label>
+                                Your Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="hostName"
+                                class="form-control"
+                                placeholder="Your full name"
+                                required
                             >
 
                         </div>
 
-                    </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="hostLocation"
+                                class="form-control"
+                                placeholder="e.g. Pune"
+                                required
+                            >
+
+                        </div>
 
 
-                    <div class="search-field">
+                        <div class="form-group">
 
-                        <label for="searchPetType">
-                            Pet
-                        </label>
+                            <label>
+                                Pet Types You Accept
+                            </label>
 
-                        <div class="input-wrapper">
+                            <select
+                                id="hostPetType"
+                                class="form-control"
+                                required
+                            >
 
-                            <span class="input-icon">
-                                🐶
-                            </span>
-
-                            <select id="searchPetType">
-
-                                <option value="all">
-                                    Any pet
+                                <option value="">
+                                    Select pet type
                                 </option>
 
-                                <option value="dog">
-                                    Dog
+                                <option value="Dog">
+                                    🐶 Dogs
                                 </option>
 
-                                <option value="cat">
-                                    Cat
+                                <option value="Cat">
+                                    🐱 Cats
                                 </option>
 
-                                <option value="bird">
-                                    Bird
+                                <option value="Bird">
+                                    🐦 Birds
                                 </option>
 
-                                <option value="other">
-                                    Other
+                                <option value="Rabbit">
+                                    🐰 Rabbits
                                 </option>
 
                             </select>
 
                         </div>
 
-                    </div>
 
+                        <div class="form-group">
 
-                    <div class="search-field">
+                            <label>
+                                Price per Day (₹)
+                            </label>
 
-                        <label for="searchPrice">
-                            Maximum / night
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <span class="input-icon">
-                                ₹
-                            </span>
-
-                            <select id="searchPrice">
-
-                                <option value="all">
-                                    Any price
-                                </option>
-
-                                <option value="500">
-                                    Up to ₹500
-                                </option>
-
-                                <option value="1000">
-                                    Up to ₹1,000
-                                </option>
-
-                                <option value="1500">
-                                    Up to ₹1,500
-                                </option>
-
-                                <option value="2500">
-                                    Up to ₹2,500
-                                </option>
-
-                            </select>
+                            <input
+                                type="number"
+                                id="hostPrice"
+                                class="form-control"
+                                placeholder="500"
+                                min="1"
+                                required
+                            >
 
                         </div>
 
-                    </div>
-
-
-                    <button
-                        class="search-button"
-                        type="submit"
-                    >
-                        <span>Search stays</span>
-                        <span>→</span>
-                    </button>
-
-                </form>
-
-
-                <div class="hero-trust">
-
-                    <span>
-                        ✓ Verified stays
-                    </span>
-
-                    <span>
-                        ✓ Pet-friendly homes
-                    </span>
-
-                    <span>
-                        ✓ Transparent pricing
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <!-- 3D PET VISUAL -->
-
-            <div class="hero-visual">
-
-                <div class="orb orb-back"></div>
-
-                <div class="floating-card card-top">
-
-                    <span class="mini-icon">
-                        🏡
-                    </span>
-
-                    <div>
-                        <strong>Home stay</strong>
-                        <small>Feels like home</small>
-                    </div>
-
-                </div>
-
-
-                <div class="pet-scene">
-
-                    <div class="scene-glow"></div>
-
-                    <div class="pet-platform"></div>
-
-                    <div class="pet-character">
-                        🐕
-                    </div>
-
-                    <div class="pet-shadow"></div>
-
-                </div>
-
-
-                <div class="floating-card card-bottom">
-
-                    <div class="avatar-stack">
-
-                        <span>🐶</span>
-                        <span>🐱</span>
-                        <span>🐕</span>
-
-                    </div>
-
-                    <div>
-                        <strong>Happy pets</strong>
-                        <small>staying nearby</small>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =========================
-             CATEGORIES
-        ========================== -->
-
-        <section class="categories-section">
-
-            <div class="section-container">
-
-                <div class="section-heading compact-heading">
-
-                    <div>
-                        <span class="eyebrow">
-                            Explore
-                        </span>
-
-                        <h2>
-                            Find the right stay
-                        </h2>
-                    </div>
-
-                </div>
-
-
-                <div class="category-grid">
-
-                    <button
-                        class="category-card active"
-                        data-category="all"
-                        type="button"
-                    >
-                        <span>✨</span>
-                        <strong>All stays</strong>
-                        <small>Everything nearby</small>
-                    </button>
-
-
-                    <button
-                        class="category-card"
-                        data-category="dog"
-                        type="button"
-                    >
-                        <span>🐶</span>
-                        <strong>Dog friendly</strong>
-                        <small>Comfortable for dogs</small>
-                    </button>
-
-
-                    <button
-                        class="category-card"
-                        data-category="cat"
-                        type="button"
-                    >
-                        <span>🐱</span>
-                        <strong>Cat friendly</strong>
-                        <small>Calm spaces for cats</small>
-                    </button>
-
-
-                    <button
-                        class="category-card"
-                        data-category="premium"
-                        type="button"
-                    >
-                        <span>⭐</span>
-                        <strong>Premium</strong>
-                        <small>Extra comfort</small>
-                    </button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =========================
-             EXPLORE + MAP
-        ========================== -->
-
-        <section
-            class="explore-section"
-            id="explore"
-        >
-
-            <div class="section-container">
-
-                <div class="explore-header">
-
-                    <div>
-
-                        <span class="eyebrow">
-                            Available stays
-                        </span>
-
-                        <h2>
-                            Homes your pet will love
-                        </h2>
-
-                        <p id="resultsText">
-                            Explore available pet-friendly stays.
-                        </p>
-
-                    </div>
-
-
-                    <div class="explore-actions">
 
                         <button
-                            class="secondary-button"
-                            id="clearFiltersButton"
-                            type="button"
+                            type="submit"
+                            class="btn btn-primary"
+                            style="width:100%;"
                         >
-                            Clear filters
+                            Create Host Profile
                         </button>
 
-
-                        <select
-                            class="sort-select"
-                            id="sortSelect"
-                        >
-
-                            <option value="recommended">
-                                Recommended
-                            </option>
-
-                            <option value="price-low">
-                                Price: low to high
-                            </option>
-
-                            <option value="price-high">
-                                Price: high to low
-                            </option>
-
-                            <option value="rating">
-                                Highest rated
-                            </option>
-
-                        </select>
-
-                    </div>
+                    </form>
 
                 </div>
 
+            </div>
 
-                <div class="explore-layout">
+        </section>
 
-                    <!-- LISTINGS -->
 
-                    <div
-                        class="listing-grid"
-                        id="listingGrid"
-                    >
-                    </div>
+        <!-- =====================================================
+             BOOKINGS
+        ====================================================== -->
 
-                <!-- EMPTY -->
+        <section
+            class="booking-section"
+            id="bookings"
+        >
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <h2>
+                        My Bookings
+                    </h2>
+
+                    <p>
+                        Manage your upcoming PetNest stays.
+                    </p>
+
+                </div>
+
 
                 <div
-                    class="empty-state hidden"
-                    id="emptyState"
-                >
-
-                    <div class="empty-icon">
-                        🔎
-                    </div>
-
-                    <h3>
-                        No stays found
-                    </h3>
-
-                    <p>
-                        Try changing your location, pet type,
-                        or price range.
-                    </p>
-
-                    <button
-                        class="primary-button"
-                        id="emptyClearButton"
-                        type="button"
-                    >
-                        Reset search
-                    </button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =========================
-             HOW IT WORKS
-        ========================== -->
-
-        <section
-            class="how-section"
-            id="how-it-works"
-        >
-
-            <div class="section-container">
-
-                <div class="center-heading">
-
-                    <span class="eyebrow">
-                        Simple process
-                    </span>
-
-                    <h2>
-                        Your pet's next stay,
-                        without the stress.
-                    </h2>
-
-                    <p>
-                        PetNest keeps the entire experience simple,
-                        transparent and pet-first.
-                    </p>
-
-                </div>
-
-
-                <div class="steps-grid">
-
-                    <article class="step-card">
-
-                        <span class="step-number">
-                            01
-                        </span>
-
-                        <div class="step-icon">
-                            🔍
-                        </div>
-
-                        <h3>
-                            Find a stay
-                        </h3>
-
-                        <p>
-                            Search verified pet-friendly homes
-                            based on your location and pet.
-                        </p>
-
-                    </article>
-
-
-                    <article class="step-card">
-
-                        <span class="step-number">
-                            02
-                        </span>
-
-                        <div class="step-icon">
-                            💬
-                        </div>
-
-                        <h3>
-                            Review the details
-                        </h3>
-
-                        <p>
-                            Check pricing, amenities, reviews
-                            and host information before choosing.
-                        </p>
-
-                    </article>
-
-
-                    <article class="step-card">
-
-                        <span class="step-number">
-                            03
-                        </span>
-
-                        <div class="step-icon">
-                            🏠
-                        </div>
-
-                        <h3>
-                            Book the stay
-                        </h3>
-
-                        <p>
-                            Select your dates and send your
-                            booking request.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =========================
-             SAFETY
-        ========================== -->
-
-        <section
-            class="safety-section"
-            id="safety"
-        >
-
-            <div class="section-container safety-layout">
-
-                <div class="safety-content">
-
-                    <span class="eyebrow">
-                        Safety first
-                    </span>
-
-                    <h2>
-                        Because trust matters
-                        when it's your pet.
-                    </h2>
-
-                    <p>
-                        PetNest is designed around transparency.
-                        You choose the stay, see the details,
-                        and decide who you want to contact.
-                    </p>
-
-
-                    <div class="safety-list">
-
-                        <div class="safety-item">
-
-                            <span>✓</span>
-
-                            <div>
-                                <strong>
-                                    Transparent profiles
-                                </strong>
-
-                                <p>
-                                    No hidden host assignment.
-                                    You choose your stay.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="safety-item">
-
-                            <span>✓</span>
-
-                            <div>
-                                <strong>
-                                    Clear pricing
-                                </strong>
-
-                                <p>
-                                    See the nightly rate before
-                                    making your decision.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="safety-item">
-
-                            <span>✓</span>
-
-                            <div>
-                                <strong>
-                                    Your choice
-                                </strong>
-
-                                <p>
-                                    PetNest never silently assigns
-                                    a host or waiting-list member.
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="safety-visual">
-
-                    <div class="security-orb">
-                        🛡️
-                    </div>
-
-                    <div class="security-ring ring-one"></div>
-                    <div class="security-ring ring-two"></div>
-
-                    <div class="security-card">
-
-                        <strong>
-                            PetNest
-                        </strong>
-
-                        <span>
-                            Built around trust
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =========================
-             HOST CTA
-        ========================== -->
-
-        <section class="host-section">
-
-            <div class="section-container">
-
-                <div class="host-card">
-
-                    <div>
-
-                        <span class="eyebrow">
-                            Have a pet-friendly home?
-                        </span>
-
-                        <h2>
-                            Turn your extra space
-                            into a safe pet stay.
-                        </h2>
-
-                        <p>
-                            Create your own listing and decide
-                            what kind of pets you can welcome.
-                        </p>
-
-                    </div>
-
-
-                    <button
-                        class="primary-button"
-                        id="openHostButtonBottom"
-                        type="button"
-                    >
-                        Become a host
-                        <span>→</span>
-                    </button>
-
-                </div>
+                    id="bookingList"
+                    class="booking-list"
+                ></div>
 
             </div>
 
@@ -789,33 +1548,71 @@
     </main>
 
 
+    <!-- =========================================================
+         MODAL
+    ========================================================== -->
 
-    <!-- =========================
+    <div
+        class="modal-overlay"
+        id="modalOverlay"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+                    Host
+                </h2>
+
+                <button
+                    class="close-modal"
+                    onclick="closeModal()"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         TOAST
+    ========================================================== -->
+
+    <div
+        class="toast-container"
+        id="toastContainer"
+    ></div>
+
+
+    <!-- =========================================================
          FOOTER
-    ========================== -->
+    ========================================================== -->
 
-    <footer class="footer">
+    <footer>
 
-        <div class="section-container footer-grid">
+        <div class="footer-container">
 
             <div>
 
-                <a href="#home" class="brand footer-brand">
-
-                    <span class="brand-mark">
+                <div class="logo" style="color:white;">
+                    <span class="logo-icon">
                         🐾
                     </span>
 
-                    <span>
-                        <strong>PetNest</strong>
-                        <small>Stay. Safe. Loved.</small>
-                    </span>
+                    PetNest
+                </div>
 
-                </a>
-
-                <p>
-                    A better home away from home
-                    for your pet.
+                <p style="margin-top:15px;">
+                    Making pet care easier by connecting
+                    pet owners with loving local hosts.
                 </p>
 
             </div>
@@ -823,527 +1620,1629 @@
 
             <div>
 
-                <h4>
+                <h3>
                     Explore
-                </h4>
+                </h3>
 
-                <a href="#explore">
-                    Find a stay
-                </a>
+                <ul class="footer-links">
 
-                <a href="#map-section">
-                    Map
-                </a>
+                    <li>
+                        <button onclick="scrollToSection('hosts')">
+                            Find a Host
+                        </button>
+                    </li>
 
-                <a href="#how-it-works">
-                    How it works
-                </a>
+                    <li>
+                        <button onclick="scrollToSection('how-it-works')">
+                            How It Works
+                        </button>
+                    </li>
+
+                    <li>
+                        <button onclick="scrollToSection('bookings')">
+                            My Bookings
+                        </button>
+                    </li>
+
+                </ul>
 
             </div>
 
 
             <div>
 
-                <h4>
-                    PetNest
-                </h4>
+                <h3>
+                    Hosts
+                </h3>
 
-                <a href="#safety">
-                    Safety
-                </a>
+                <ul class="footer-links">
 
-                <button
-                    class="footer-action"
-                    id="listPetButton"
-                    type="button"
-                >
-                    List your pet
-                </button>
+                    <li>
+                        <button onclick="scrollToSection('become-host')">
+                            Become a Host
+                        </button>
+                    </li>
 
-                <button
-                    class="footer-action"
-                    id="footerHostButton"
-                    type="button"
-                >
-                    Become a host
-                </button>
+                    <li>
+                        <button onclick="showToast('Host verification will be available soon.')">
+                            Host Verification
+                        </button>
+                    </li>
+
+                    <li>
+                        <button onclick="showToast('Help center coming soon.')">
+                            Help Center
+                        </button>
+                    </li>
+
+                </ul>
 
             </div>
 
         </div>
 
 
-        <div class="footer-bottom">
+        <div class="copyright">
 
-            <div class="section-container">
-
-                <span>
-                    © <span id="currentYear"></span>
-                    PetNest
-                </span>
-
-                <span>
-                    Built for happier pets.
-                </span>
-
-            </div>
+            © 2026 PetNest. Built for pets and the people
+            who love them.
 
         </div>
 
     </footer>
 
 
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
 
-    <!-- =========================
-         LISTING MODAL
-    ========================== -->
+    <script>
 
-    <div
-        class="modal-overlay"
-        id="listingModal"
-        aria-hidden="true"
-    >
+        /* =========================================================
+           DEFAULT HOST DATA
+        ========================================================== */
 
-        <div
-            class="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="listingModalTitle"
-        >
+        const defaultHosts = [
 
-            <button
-                class="modal-close"
-                data-close-modal="listingModal"
-                type="button"
-            >
-                ×
-            </button>
+            {
+                id: 1,
+                name: "Aarav Sharma",
+                location: "Pune",
+                petTypes: ["Dog", "Cat"],
+                price: 650,
+                rating: 4.9,
+                reviews: 42,
+                emoji: "👨🏻",
+                experience: "5 years",
+                description:
+                    "Animal lover with a spacious home and a secure garden."
+            },
+
+            {
+                id: 2,
+                name: "Priya Mehta",
+                location: "Mumbai",
+                petTypes: ["Dog"],
+                price: 800,
+                rating: 4.8,
+                reviews: 35,
+                emoji: "👩🏻",
+                experience: "4 years",
+                description:
+                    "Experienced dog parent who loves long walks and playtime."
+            },
+
+            {
+                id: 3,
+                name: "Rohan Patel",
+                location: "Pune",
+                petTypes: ["Cat", "Rabbit"],
+                price: 500,
+                rating: 4.7,
+                reviews: 27,
+                emoji: "👨🏻‍💼",
+                experience: "3 years",
+                description:
+                    "Quiet and comfortable home suitable for smaller pets."
+            },
+
+            {
+                id: 4,
+                name: "Sneha Kulkarni",
+                location: "Bangalore",
+                petTypes: ["Dog", "Cat", "Bird"],
+                price: 900,
+                rating: 5.0,
+                reviews: 51,
+                emoji: "👩🏻‍🦰",
+                experience: "7 years",
+                description:
+                    "Professional pet enthusiast with extensive experience."
+            },
+
+            {
+                id: 5,
+                name: "Aditya Joshi",
+                location: "Nashik",
+                petTypes: ["Dog"],
+                price: 550,
+                rating: 4.6,
+                reviews: 19,
+                emoji: "👨🏻‍🦱",
+                experience: "2 years",
+                description:
+                    "Friendly home with plenty of space for energetic dogs."
+            },
+
+            {
+                id: 6,
+                name: "Neha Desai",
+                location: "Mumbai",
+                petTypes: ["Cat", "Bird"],
+                price: 600,
+                rating: 4.9,
+                reviews: 38,
+                emoji: "👩🏻",
+                experience: "5 years",
+                description:
+                    "Calm pet-friendly home perfect for cats and birds."
+            }
+
+        ];
 
 
-            <div id="listingModalContent">
-            </div>
+        /* =========================================================
+           LOCAL STORAGE
+        ========================================================== */
 
-        </div>
+        let hosts =
+            JSON.parse(localStorage.getItem("petnest_hosts"))
+            || defaultHosts;
 
-    </div>
+        let bookings =
+            JSON.parse(localStorage.getItem("petnest_bookings"))
+            || [];
 
-
-
-    <!-- =========================
-         BOOKING MODAL
-    ========================== -->
-
-    <div
-        class="modal-overlay"
-        id="bookingModal"
-        aria-hidden="true"
-    >
-
-        <div
-            class="modal small-modal"
-            role="dialog"
-            aria-modal="true"
-        >
-
-            <button
-                class="modal-close"
-                data-close-modal="bookingModal"
-                type="button"
-            >
-                ×
-            </button>
+        let favorites =
+            JSON.parse(localStorage.getItem("petnest_favorites"))
+            || [];
 
 
-            <span class="modal-eyebrow">
-                Booking request
-            </span>
+        function saveData() {
 
-            <h2>
-                Request this stay
-            </h2>
+            localStorage.setItem(
+                "petnest_hosts",
+                JSON.stringify(hosts)
+            );
 
-            <p
-                class="modal-selected-name"
-                id="bookingListingName"
-            >
-            </p>
+            localStorage.setItem(
+                "petnest_bookings",
+                JSON.stringify(bookings)
+            );
 
+            localStorage.setItem(
+                "petnest_favorites",
+                JSON.stringify(favorites)
+            );
 
-            <form id="bookingForm">
-
-                <input
-                    type="hidden"
-                    id="bookingListingId"
-                >
+        }
 
 
-                <div class="form-grid">
+        /* =========================================================
+           SCROLL
+        ========================================================== */
 
-                    <div class="form-group">
+        function scrollToSection(id) {
 
-                        <label for="bookingName">
-                            Your name
-                        </label>
+            const element =
+                document.getElementById(id);
 
-                        <input
-                            id="bookingName"
-                            required
-                            placeholder="Your name"
+            if (element) {
+
+                element.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+
+            document
+                .getElementById("navLinks")
+                .classList.remove("active");
+        }
+
+
+        /* =========================================================
+           MOBILE MENU
+        ========================================================== */
+
+        document
+            .getElementById("menuBtn")
+            .addEventListener("click", function () {
+
+                document
+                    .getElementById("navLinks")
+                    .classList.toggle("active");
+
+            });
+
+
+        /* =========================================================
+           RENDER HOSTS
+        ========================================================== */
+
+        function renderHosts(hostList = hosts) {
+
+            const grid =
+                document.getElementById("hostGrid");
+
+            const count =
+                document.getElementById("resultsCount");
+
+            count.textContent =
+                `${hostList.length} host${hostList.length !== 1 ? "s" : ""} available`;
+
+            if (hostList.length === 0) {
+
+                grid.innerHTML = `
+
+                    <div class="empty-state"
+                         style="grid-column:1/-1;">
+
+                        <div class="empty-icon">
+                            🐾
+                        </div>
+
+                        <h3>
+                            No hosts found
+                        </h3>
+
+                        <p>
+                            Try changing your location,
+                            pet type or budget.
+                        </p>
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="resetFilters()"
                         >
+                            Reset Filters
+                        </button>
+
+                    </div>
+
+                `;
+
+                return;
+            }
+
+
+            grid.innerHTML =
+                hostList.map(host => {
+
+                    const isFavorite =
+                        favorites.includes(host.id);
+
+                    return `
+
+                        <article class="host-card">
+
+                            <div class="host-image">
+
+                                ${host.emoji}
+
+                                <button
+                                    class="favorite-btn
+                                    ${isFavorite ? "active" : ""}"
+                                    onclick="toggleFavorite(${host.id})"
+                                    title="Favorite"
+                                >
+                                    ${isFavorite ? "♥" : "♡"}
+                                </button>
+
+                            </div>
+
+
+                            <div class="host-info">
+
+                                <div class="host-top">
+
+                                    <div class="host-name">
+                                        ${escapeHTML(host.name)}
+                                    </div>
+
+                                    <div class="rating">
+                                        ★ ${host.rating}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="host-location">
+                                    📍 ${escapeHTML(host.location)}
+                                    · ${host.reviews} reviews
+                                </div>
+
+
+                                <div class="host-tags">
+
+                                    ${host.petTypes.map(
+                                        pet =>
+                                        `<span class="tag">
+                                            ${pet}
+                                        </span>`
+                                    ).join("")}
+
+                                </div>
+
+
+                                <div class="host-bottom">
+
+                                    <div class="price">
+                                        <strong>
+                                            ₹${host.price}
+                                        </strong>
+
+                                        <span>
+                                            / day
+                                        </span>
+                                    </div>
+
+
+                                    <div style="
+                                        display:flex;
+                                        gap:6px;
+                                    ">
+
+                                        <button
+                                            class="btn btn-outline btn-small"
+                                            onclick="viewProfile(${host.id})"
+                                        >
+                                            Profile
+                                        </button>
+
+                                        <button
+                                            class="btn btn-primary btn-small"
+                                            onclick="openBooking(${host.id})"
+                                        >
+                                            Book
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    `;
+
+                }).join("");
+
+        }
+
+
+        /* =========================================================
+           FAVORITES
+        ========================================================== */
+
+        function toggleFavorite(id) {
+
+            if (favorites.includes(id)) {
+
+                favorites =
+                    favorites.filter(
+                        favoriteId => favoriteId !== id
+                    );
+
+                showToast(
+                    "Removed from favorites."
+                );
+
+            } else {
+
+                favorites.push(id);
+
+                showToast(
+                    "Added to favorites ❤️",
+                    "success"
+                );
+
+            }
+
+            saveData();
+
+            applyFilters();
+
+        }
+
+
+        /* =========================================================
+           VIEW PROFILE
+        ========================================================== */
+
+        function viewProfile(id) {
+
+            const host =
+                hosts.find(
+                    host => host.id === id
+                );
+
+            if (!host) return;
+
+
+            document.getElementById("modalTitle")
+                .textContent = "Host Profile";
+
+
+            document.getElementById("modalContent")
+                .innerHTML = `
+
+                    <div class="profile-hero">
+
+                        <div class="profile-avatar">
+                            ${host.emoji}
+                        </div>
+
+                        <h2>
+                            ${escapeHTML(host.name)}
+                        </h2>
+
+                        <p>
+                            ★ ${host.rating}
+                            · ${host.reviews} reviews
+                        </p>
 
                     </div>
 
 
-                    <div class="form-group">
+                    <div class="profile-details">
 
-                        <label for="bookingPet">
-                            Pet name
-                        </label>
+                        <div class="detail-row">
+                            <span>📍 Location</span>
+                            <strong>
+                                ${escapeHTML(host.location)}
+                            </strong>
+                        </div>
 
-                        <input
-                            id="bookingPet"
-                            required
-                            placeholder="Pet name"
-                        >
+                        <div class="detail-row">
+                            <span>🐾 Pets accepted</span>
+                            <strong>
+                                ${host.petTypes.join(", ")}
+                            </strong>
+                        </div>
 
-                    </div>
+                        <div class="detail-row">
+                            <span>💰 Price</span>
+                            <strong>
+                                ₹${host.price}/day
+                            </strong>
+                        </div>
 
-
-                    <div class="form-group">
-
-                        <label for="bookingStart">
-                            Check-in
-                        </label>
-
-                        <input
-                            type="date"
-                            id="bookingStart"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="bookingEnd">
-                            Check-out
-                        </label>
-
-                        <input
-                            type="date"
-                            id="bookingEnd"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <button
-                    class="primary-button full-button"
-                    type="submit"
-                >
-                    Send booking request
-                </button>
-
-            </form>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =========================
-         HOST MODAL
-    ========================== -->
-
-    <div
-        class="modal-overlay"
-        id="hostModal"
-        aria-hidden="true"
-    >
-
-        <div
-            class="modal"
-            role="dialog"
-            aria-modal="true"
-        >
-
-            <button
-                class="modal-close"
-                data-close-modal="hostModal"
-                type="button"
-            >
-                ×
-            </button>
-
-
-            <span class="modal-eyebrow">
-                Become a host
-            </span>
-
-            <h2>
-                Create your own stay
-            </h2>
-
-            <p>
-                Your listing will only be created after
-                you submit this form.
-            </p>
-
-
-            <form id="hostForm">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-
-                        <label for="hostName">
-                            Your name
-                        </label>
-
-                        <input
-                            id="hostName"
-                            required
-                            placeholder="Enter your name"
-                        >
+                        <div class="detail-row">
+                            <span>⭐ Experience</span>
+                            <strong>
+                                ${host.experience}
+                            </strong>
+                        </div>
 
                     </div>
 
 
-                    <div class="form-group">
-
-                        <label for="hostCity">
-                            City / area
-                        </label>
-
-                        <input
-                            id="hostCity"
-                            required
-                            placeholder="e.g. Pune"
-                        >
-
-                    </div>
+                    <p>
+                        ${escapeHTML(host.description)}
+                    </p>
 
 
-                    <div class="form-group">
-
-                        <label for="hostPetType">
-                            Pets accepted
-                        </label>
-
-                        <select id="hostPetType" required>
-
-                            <option value="">
-                                Select
-                            </option>
-
-                            <option value="dog">
-                                Dogs
-                            </option>
-
-                            <option value="cat">
-                                Cats
-                            </option>
-
-                            <option value="bird">
-                                Birds
-                            </option>
-
-                            <option value="other">
-                                Other
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="hostPrice">
-                            Price / night
-                        </label>
-
-                        <input
-                            type="number"
-                            id="hostPrice"
-                            min="1"
-                            required
-                            placeholder="₹"
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="hostDescription">
-                        About your stay
-                    </label>
-
-                    <textarea
-                        id="hostDescription"
-                        required
-                        placeholder="Describe the space..."
-                    ></textarea>
-
-                </div>
-
-
-                <button
-                    class="primary-button full-button"
-                    type="submit"
-                >
-                    Publish my stay
-                </button>
-
-            </form>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =========================
-         PET MODAL
-    ========================== -->
-
-    <div
-        class="modal-overlay"
-        id="petModal"
-        aria-hidden="true"
-    >
-
-        <div
-            class="modal small-modal"
-            role="dialog"
-            aria-modal="true"
-        >
-
-            <button
-                class="modal-close"
-                data-close-modal="petModal"
-                type="button"
-            >
-                ×
-            </button>
-
-
-            <span class="modal-eyebrow">
-                Your pet
-            </span>
-
-            <h2>
-                Add your pet
-            </h2>
-
-            <p>
-                Add your pet details so you can use them
-                when requesting a stay.
-            </p>
-
-
-            <form id="petForm">
-
-                <div class="form-group">
-
-                    <label for="petName">
-                        Pet name
-                    </label>
-
-                    <input
-                        id="petName"
-                        required
-                        placeholder="e.g. Bruno"
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%; margin-top:20px;"
+                        onclick="closeModal(); openBooking(${host.id})"
                     >
+                        Book with ${escapeHTML(host.name)}
+                    </button>
 
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="petType">
-                        Pet type
-                    </label>
-
-                    <select id="petType" required>
-
-                        <option value="">
-                            Select pet type
-                        </option>
-
-                        <option value="dog">
-                            Dog
-                        </option>
-
-                        <option value="cat">
-                            Cat
-                        </option>
-
-                        <option value="bird">
-                            Bird
-                        </option>
-
-                        <option value="other">
-                            Other
-                        </option>
-
-                    </select>
-
-                </div>
+                `;
 
 
-                <button
-                    class="primary-button full-button"
-                    type="submit"
-                >
-                    Save pet
-                </button>
+            openModal();
 
-            </form>
-
-        </div>
-
-    </div>
+        }
 
 
+        /* =========================================================
+           BOOKING
+        ========================================================== */
 
-    <!-- =========================
-         TOAST
-    ========================== -->
+        function openBooking(id) {
 
-    <div
-        class="toast"
-        id="toast"
-        role="status"
-        aria-live="polite"
-    >
-        <span id="toastIcon">✓</span>
-        <span id="toastMessage">
-            Done
-        </span>
-    </div>
+            const host =
+                hosts.find(
+                    host => host.id === id
+                );
+
+            if (!host) return;
 
 
+            document.getElementById("modalTitle")
+                .textContent = "Book Your Pet's Stay";
 
-    <!-- Leaflet -->
-    <script
-        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-        crossorigin=""
-    ></script>
 
-    <!-- Application -->
-    <script src="data.js"></script>
-    <script src="search.js"></script>
-    <script src="app.js"></script>
+            document.getElementById("modalContent")
+                .innerHTML = `
+
+                    <div style="
+                        background:#f1f8f3;
+                        padding:15px;
+                        border-radius:12px;
+                        margin-bottom:20px;
+                    ">
+
+                        <strong>
+                            ${escapeHTML(host.name)}
+                        </strong>
+
+                        <br>
+
+                        📍 ${escapeHTML(host.location)}
+
+                        <br>
+
+                        ₹${host.price} / day
+
+                    </div>
+
+
+                    <form id="bookingForm">
+
+                        <div class="form-group">
+
+                            <label>
+                                Your Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="bookingName"
+                                class="form-control"
+                                placeholder="Your name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Pet Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="bookingPetName"
+                                class="form-control"
+                                placeholder="Your pet's name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Pet Type
+                            </label>
+
+                            <select
+                                id="bookingPetType"
+                                class="form-control"
+                                required
+                            >
+
+                                <option value="">
+                                    Select pet type
+                                </option>
+
+                                ${host.petTypes.map(
+                                    pet =>
+                                    `<option value="${pet}">
+                                        ${pet}
+                                    </option>`
+                                ).join("")}
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="search-grid">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Check-in
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="bookingCheckIn"
+                                    class="form-control"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Check-out
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="bookingCheckOut"
+                                    class="form-control"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="bookingPrice"
+                            style="
+                                margin:15px 0;
+                                padding:15px;
+                                background:#f8faf8;
+                                border-radius:10px;
+                                font-weight:bold;
+                            "
+                        >
+                            Select dates to calculate price.
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            style="width:100%;"
+                        >
+                            Confirm Booking
+                        </button>
+
+                    </form>
+
+                `;
+
+
+            openModal();
+
+
+            document
+                .getElementById("bookingCheckIn")
+                .addEventListener(
+                    "change",
+                    () => updateBookingPrice(host)
+                );
+
+
+            document
+                .getElementById("bookingCheckOut")
+                .addEventListener(
+                    "change",
+                    () => updateBookingPrice(host)
+                );
+
+
+            document
+                .getElementById("bookingForm")
+                .addEventListener(
+                    "submit",
+                    function(event) {
+
+                        event.preventDefault();
+
+                        confirmBooking(host);
+
+                    }
+                );
+
+        }
+
+
+        /* =========================================================
+           CALCULATE BOOKING PRICE
+        ========================================================== */
+
+        function updateBookingPrice(host) {
+
+            const start =
+                document.getElementById(
+                    "bookingCheckIn"
+                ).value;
+
+            const end =
+                document.getElementById(
+                    "bookingCheckOut"
+                ).value;
+
+            const priceBox =
+                document.getElementById(
+                    "bookingPrice"
+                );
+
+
+            if (!start || !end) {
+
+                priceBox.textContent =
+                    "Select dates to calculate price.";
+
+                return;
+
+            }
+
+
+            const startDate =
+                new Date(start);
+
+            const endDate =
+                new Date(end);
+
+
+            const difference =
+                endDate - startDate;
+
+
+            const days =
+                Math.ceil(
+                    difference /
+                    (1000 * 60 * 60 * 24)
+                );
+
+
+            if (days <= 0) {
+
+                priceBox.innerHTML =
+                    `<span style="color:#dc2626;">
+                        Check-out must be after check-in.
+                    </span>`;
+
+                return;
+
+            }
+
+
+            const total =
+                days * host.price;
+
+
+            priceBox.innerHTML = `
+                ${days} day${days > 1 ? "s" : ""}
+                × ₹${host.price}
+                =
+                <strong>
+                    ₹${total}
+                </strong>
+            `;
+
+        }
+
+
+        /* =========================================================
+           CONFIRM BOOKING
+        ========================================================== */
+
+        function confirmBooking(host) {
+
+            const name =
+                document.getElementById(
+                    "bookingName"
+                ).value.trim();
+
+            const petName =
+                document.getElementById(
+                    "bookingPetName"
+                ).value.trim();
+
+            const petType =
+                document.getElementById(
+                    "bookingPetType"
+                ).value;
+
+            const checkIn =
+                document.getElementById(
+                    "bookingCheckIn"
+                ).value;
+
+            const checkOut =
+                document.getElementById(
+                    "bookingCheckOut"
+                ).value;
+
+
+            const start =
+                new Date(checkIn);
+
+            const end =
+                new Date(checkOut);
+
+
+            const days =
+                Math.ceil(
+                    (end - start) /
+                    (1000 * 60 * 60 * 24)
+                );
+
+
+            if (days <= 0) {
+
+                showToast(
+                    "Please select valid dates.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            const booking = {
+
+                id: Date.now(),
+
+                hostId: host.id,
+
+                hostName: host.name,
+
+                customerName: name,
+
+                petName: petName,
+
+                petType: petType,
+
+                checkIn: checkIn,
+
+                checkOut: checkOut,
+
+                days: days,
+
+                total: days * host.price,
+
+                status: "Confirmed"
+
+            };
+
+
+            bookings.push(booking);
+
+            saveData();
+
+            closeModal();
+
+            renderBookings();
+
+            showToast(
+                "Booking confirmed successfully! 🎉",
+                "success"
+            );
+
+            setTimeout(() => {
+
+                scrollToSection("bookings");
+
+            }, 500);
+
+        }
+
+
+        /* =========================================================
+           BOOKINGS
+        ========================================================== */
+
+        function renderBookings() {
+
+            const container =
+                document.getElementById(
+                    "bookingList"
+                );
+
+
+            if (bookings.length === 0) {
+
+                container.innerHTML = `
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            📅
+                        </div>
+
+                        <h3>
+                            No bookings yet
+                        </h3>
+
+                        <p>
+                            Your upcoming pet stays
+                            will appear here.
+                        </p>
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="scrollToSection('hosts')"
+                        >
+                            Find a Host
+                        </button>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                bookings.map(booking => `
+
+                    <div class="booking-card">
+
+                        <div class="booking-info">
+
+                            <h3>
+                                🐾 ${escapeHTML(
+                                    booking.petName
+                                )}
+                                with
+                                ${escapeHTML(
+                                    booking.hostName
+                                )}
+                            </h3>
+
+                            <p>
+                                👤 ${escapeHTML(
+                                    booking.customerName
+                                )}
+                            </p>
+
+                            <p>
+                                🐶 ${escapeHTML(
+                                    booking.petType
+                                )}
+                            </p>
+
+                            <p>
+                                📅 ${formatDate(
+                                    booking.checkIn
+                                )}
+                                →
+                                ${formatDate(
+                                    booking.checkOut
+                                )}
+                            </p>
+
+                            <p>
+                                💰 ₹${booking.total}
+                            </p>
+
+                            <span class="booking-status">
+                                ${booking.status}
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            class="btn btn-danger"
+                            onclick="cancelBooking(${booking.id})"
+                        >
+                            Cancel Booking
+                        </button>
+
+                    </div>
+
+                `).join("");
+
+        }
+
+
+        /* =========================================================
+           CANCEL BOOKING
+        ========================================================== */
+
+        function cancelBooking(id) {
+
+            const booking =
+                bookings.find(
+                    booking => booking.id === id
+                );
+
+            if (!booking) return;
+
+
+            const confirmed =
+                confirm(
+                    `Cancel booking for ${booking.petName}?`
+                );
+
+
+            if (!confirmed) return;
+
+
+            bookings =
+                bookings.filter(
+                    booking => booking.id !== id
+                );
+
+
+            saveData();
+
+            renderBookings();
+
+            showToast(
+                "Booking cancelled."
+            );
+
+        }
+
+
+        /* =========================================================
+           SEARCH
+        ========================================================== */
+
+        document
+            .getElementById("searchForm")
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    const location =
+                        document
+                            .getElementById(
+                                "searchLocation"
+                            )
+                            .value
+                            .trim();
+
+
+                    const petType =
+                        document
+                            .getElementById(
+                                "petType"
+                            )
+                            .value;
+
+
+                    const budget =
+                        Number(
+                            document
+                                .getElementById(
+                                    "maxBudget"
+                                )
+                                .value
+                        );
+
+
+                    document
+                        .getElementById(
+                            "filterLocation"
+                        )
+                        .value = location;
+
+
+                    document
+                        .getElementById(
+                            "filterPet"
+                        )
+                        .value = petType;
+
+
+                    applyFilters(budget);
+
+
+                    scrollToSection("hosts");
+
+                }
+            );
+
+
+        /* =========================================================
+           FILTER
+        ========================================================== */
+
+        document
+            .getElementById("filterLocation")
+            .addEventListener(
+                "input",
+                () => applyFilters()
+            );
+
+
+        document
+            .getElementById("filterPet")
+            .addEventListener(
+                "change",
+                () => applyFilters()
+            );
+
+
+        document
+            .getElementById("filterSort")
+            .addEventListener(
+                "change",
+                () => applyFilters()
+            );
+
+
+        let currentBudget = 0;
+
+
+        function applyFilters(budget = currentBudget) {
+
+            currentBudget = budget;
+
+
+            const location =
+                document
+                    .getElementById(
+                        "filterLocation"
+                    )
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+
+            const pet =
+                document
+                    .getElementById(
+                        "filterPet"
+                    )
+                    .value;
+
+
+            const sort =
+                document
+                    .getElementById(
+                        "filterSort"
+                    )
+                    .value;
+
+
+            let filtered =
+                hosts.filter(host => {
+
+                    const locationMatch =
+                        !location ||
+                        host.location
+                            .toLowerCase()
+                            .includes(location);
+
+
+                    const petMatch =
+                        !pet ||
+                        host.petTypes.includes(pet);
+
+
+                    const budgetMatch =
+                        !budget ||
+                        host.price <= budget;
+
+
+                    return (
+                        locationMatch &&
+                        petMatch &&
+                        budgetMatch
+                    );
+
+                });
+
+
+            if (sort === "priceLow") {
+
+                filtered.sort(
+                    (a, b) =>
+                        a.price - b.price
+                );
+
+            }
+
+
+            if (sort === "priceHigh") {
+
+                filtered.sort(
+                    (a, b) =>
+                        b.price - a.price
+                );
+
+            }
+
+
+            if (sort === "rating") {
+
+                filtered.sort(
+                    (a, b) =>
+                        b.rating - a.rating
+                );
+
+            }
+
+
+            renderHosts(filtered);
+
+        }
+
+
+        function resetFilters() {
+
+            document
+                .getElementById(
+                    "filterLocation"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "filterPet"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "filterSort"
+                )
+                .value = "recommended";
+
+
+            document
+                .getElementById(
+                    "searchLocation"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "petType"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "maxBudget"
+                )
+                .value = "";
+
+
+            currentBudget = 0;
+
+            renderHosts(hosts);
+
+        }
+
+
+        /* =========================================================
+           BECOME HOST
+        ========================================================== */
+
+        document
+            .getElementById("hostForm")
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    const name =
+                        document
+                            .getElementById(
+                                "hostName"
+                            )
+                            .value
+                            .trim();
+
+
+                    const location =
+                        document
+                            .getElementById(
+                                "hostLocation"
+                            )
+                            .value
+                            .trim();
+
+
+                    const petType =
+                        document
+                            .getElementById(
+                                "hostPetType"
+                            )
+                            .value;
+
+
+                    const price =
+                        Number(
+                            document
+                                .getElementById(
+                                    "hostPrice"
+                                )
+                                .value
+                        );
+
+
+                    const newHost = {
+
+                        id: Date.now(),
+
+                        name: name,
+
+                        location: location,
+
+                        petTypes: [petType],
+
+                        price: price,
+
+                        rating: 5.0,
+
+                        reviews: 0,
+
+                        emoji: "🐾",
+
+                        experience: "New host",
+
+                        description:
+                            "A new PetNest host ready to care for your pet."
+
+                    };
+
+
+                    hosts.push(newHost);
+
+                    saveData();
+
+                    renderHosts();
+
+                    this.reset();
+
+
+                    showToast(
+                        "Your host profile was created! 🎉",
+                        "success"
+                    );
+
+
+                    setTimeout(() => {
+
+                        scrollToSection("hosts");
+
+                    }, 500);
+
+                }
+            );
+
+
+        /* =========================================================
+           MODAL
+        ========================================================== */
+
+        function openModal() {
+
+            document
+                .getElementById(
+                    "modalOverlay"
+                )
+                .classList.add("active");
+
+        }
+
+
+        function closeModal() {
+
+            document
+                .getElementById(
+                    "modalOverlay"
+                )
+                .classList.remove("active");
+
+        }
+
+
+        document
+            .getElementById("modalOverlay")
+            .addEventListener(
+                "click",
+                function(event) {
+
+                    if (
+                        event.target === this
+                    ) {
+
+                        closeModal();
+
+                    }
+
+                }
+            );
+
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Escape") {
+
+                    closeModal();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           NOTIFICATIONS
+        ========================================================== */
+
+        document
+            .getElementById(
+                "notificationBtn"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+                    if (bookings.length === 0) {
+
+                        showToast(
+                            "You don't have any notifications yet."
+                        );
+
+                    } else {
+
+                        showToast(
+                            `You have ${bookings.length} active booking${bookings.length > 1 ? "s" : ""}.`,
+                            "success"
+                        );
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           TOAST
+        ========================================================== */
+
+        function showToast(
+            message,
+            type = ""
+        ) {
+
+            const container =
+                document.getElementById(
+                    "toastContainer"
+                );
+
+
+            const toast =
+                document.createElement("div");
+
+
+            toast.className =
+                `toast ${type}`;
+
+
+            toast.textContent =
+                message;
+
+
+            container.appendChild(toast);
+
+
+            setTimeout(() => {
+
+                toast.style.opacity = "0";
+
+                toast.style.transform =
+                    "translateX(30px)";
+
+                setTimeout(() => {
+
+                    toast.remove();
+
+                }, 300);
+
+            }, 3000);
+
+        }
+
+
+        /* =========================================================
+           DATE FORMAT
+        ========================================================== */
+
+        function formatDate(dateString) {
+
+            const date =
+                new Date(
+                    dateString + "T00:00:00"
+                );
+
+
+            return date.toLocaleDateString(
+                "en-IN",
+                {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           SECURITY / HTML ESCAPING
+        ========================================================== */
+
+        function escapeHTML(value) {
+
+            return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+
+        }
+
+
+        /* =========================================================
+           SET MINIMUM DATE
+        ========================================================== */
+
+        function setMinimumDates() {
+
+            const today =
+                new Date()
+                    .toISOString()
+                    .split("T")[0];
+
+
+            document
+                .getElementById("checkIn")
+                .min = today;
+
+
+            document
+                .getElementById("checkOut")
+                .min = today;
+
+        }
+
+
+        /* =========================================================
+           INITIALIZE APP
+        ========================================================== */
+
+        renderHosts();
+
+        renderBookings();
+
+        setMinimumDates();
+
+    </script>
 
 </body>
 </html>
