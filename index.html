@@ -1,88 +1,1349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PetNest — Trusted Pet Home Stays</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="navbar.css">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="PetNest - Find trusted pet-friendly home stays."
+    >
+
+    <title>PetNest — Trusted Pet Home Stays</title>
+
+    <!-- Leaflet map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIINfQ3QbQv+W4VwM8x7eZ7j2hQxq6xQx6Y="
+        crossorigin=""
+    >
+
+    <!-- Application CSS -->
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- Navigation -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="nav-brand">🐾 PetNest</a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#search" class="nav-link">Find Hosts</a></li>
-          <li><a href="#" class="nav-link">How It Works</a></li>
-          <li><a href="#" class="nav-link">Become a Host</a></li>
-          <li id="authNavSection"></li>
-        </ul>
-      </nav>
+    <!-- =========================
+         BACKGROUND
+    ========================== -->
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar" id="navbar">
+
+        <div class="nav-container">
+
+            <a href="#home" class="brand">
+                <span class="brand-mark">🐾</span>
+
+                <span>
+                    <strong>PetNest</strong>
+                    <small>Stay. Safe. Loved.</small>
+                </span>
+            </a>
+
+
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                type="button"
+                aria-label="Open navigation"
+            >
+                ☰
+            </button>
+
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="#explore">
+                    Explore
+                </a>
+
+                <a href="#how-it-works">
+                    How it works
+                </a>
+
+                <a href="#safety">
+                    Safety
+                </a>
+
+                <a href="#map-section">
+                    Map
+                </a>
+
+                <button
+                    class="nav-host-button"
+                    id="openHostButton"
+                    type="button"
+                >
+                    Become a host
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <main>
+
+        <!-- =========================
+             HERO
+        ========================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    Trusted pet stays near you
+                </div>
+
+
+                <h1>
+                    A better place
+                    <span>for your pet</span>
+                    to stay.
+                </h1>
+
+
+                <p class="hero-description">
+                    Find caring pet-loving hosts who can give your
+                    companion a comfortable home while you're away.
+                </p>
+
+
+                <!-- SEARCH -->
+
+                <form class="search-panel" id="searchForm">
+
+                    <div class="search-field">
+
+                        <label for="searchLocation">
+                            Location
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                📍
+                            </span>
+
+                            <input
+                                type="text"
+                                id="searchLocation"
+                                placeholder="City, area or neighbourhood"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="search-field">
+
+                        <label for="searchPetType">
+                            Pet
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                🐶
+                            </span>
+
+                            <select id="searchPetType">
+
+                                <option value="all">
+                                    Any pet
+                                </option>
+
+                                <option value="dog">
+                                    Dog
+                                </option>
+
+                                <option value="cat">
+                                    Cat
+                                </option>
+
+                                <option value="bird">
+                                    Bird
+                                </option>
+
+                                <option value="other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="search-field">
+
+                        <label for="searchPrice">
+                            Maximum / night
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                ₹
+                            </span>
+
+                            <select id="searchPrice">
+
+                                <option value="all">
+                                    Any price
+                                </option>
+
+                                <option value="500">
+                                    Up to ₹500
+                                </option>
+
+                                <option value="1000">
+                                    Up to ₹1,000
+                                </option>
+
+                                <option value="1500">
+                                    Up to ₹1,500
+                                </option>
+
+                                <option value="2500">
+                                    Up to ₹2,500
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="search-button"
+                        type="submit"
+                    >
+                        <span>Search stays</span>
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <div class="hero-trust">
+
+                    <span>
+                        ✓ Verified stays
+                    </span>
+
+                    <span>
+                        ✓ Pet-friendly homes
+                    </span>
+
+                    <span>
+                        ✓ Transparent pricing
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3D PET VISUAL -->
+
+            <div class="hero-visual">
+
+                <div class="orb orb-back"></div>
+
+                <div class="floating-card card-top">
+
+                    <span class="mini-icon">
+                        🏡
+                    </span>
+
+                    <div>
+                        <strong>Home stay</strong>
+                        <small>Feels like home</small>
+                    </div>
+
+                </div>
+
+
+                <div class="pet-scene">
+
+                    <div class="scene-glow"></div>
+
+                    <div class="pet-platform"></div>
+
+                    <div class="pet-character">
+                        🐕
+                    </div>
+
+                    <div class="pet-shadow"></div>
+
+                </div>
+
+
+                <div class="floating-card card-bottom">
+
+                    <div class="avatar-stack">
+
+                        <span>🐶</span>
+                        <span>🐱</span>
+                        <span>🐕</span>
+
+                    </div>
+
+                    <div>
+                        <strong>Happy pets</strong>
+                        <small>staying nearby</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             CATEGORIES
+        ========================== -->
+
+        <section class="categories-section">
+
+            <div class="section-container">
+
+                <div class="section-heading compact-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            Explore
+                        </span>
+
+                        <h2>
+                            Find the right stay
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="category-grid">
+
+                    <button
+                        class="category-card active"
+                        data-category="all"
+                        type="button"
+                    >
+                        <span>✨</span>
+                        <strong>All stays</strong>
+                        <small>Everything nearby</small>
+                    </button>
+
+
+                    <button
+                        class="category-card"
+                        data-category="dog"
+                        type="button"
+                    >
+                        <span>🐶</span>
+                        <strong>Dog friendly</strong>
+                        <small>Comfortable for dogs</small>
+                    </button>
+
+
+                    <button
+                        class="category-card"
+                        data-category="cat"
+                        type="button"
+                    >
+                        <span>🐱</span>
+                        <strong>Cat friendly</strong>
+                        <small>Calm spaces for cats</small>
+                    </button>
+
+
+                    <button
+                        class="category-card"
+                        data-category="premium"
+                        type="button"
+                    >
+                        <span>⭐</span>
+                        <strong>Premium</strong>
+                        <small>Extra comfort</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             EXPLORE + MAP
+        ========================== -->
+
+        <section
+            class="explore-section"
+            id="explore"
+        >
+
+            <div class="section-container">
+
+                <div class="explore-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Available stays
+                        </span>
+
+                        <h2>
+                            Homes your pet will love
+                        </h2>
+
+                        <p id="resultsText">
+                            Explore available pet-friendly stays.
+                        </p>
+
+                    </div>
+
+
+                    <div class="explore-actions">
+
+                        <button
+                            class="secondary-button"
+                            id="clearFiltersButton"
+                            type="button"
+                        >
+                            Clear filters
+                        </button>
+
+
+                        <select
+                            class="sort-select"
+                            id="sortSelect"
+                        >
+
+                            <option value="recommended">
+                                Recommended
+                            </option>
+
+                            <option value="price-low">
+                                Price: low to high
+                            </option>
+
+                            <option value="price-high">
+                                Price: high to low
+                            </option>
+
+                            <option value="rating">
+                                Highest rated
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explore-layout">
+
+                    <!-- LISTINGS -->
+
+                    <div
+                        class="listing-grid"
+                        id="listingGrid"
+                    >
+                    </div>
+
+                <!-- EMPTY -->
+
+                <div
+                    class="empty-state hidden"
+                    id="emptyState"
+                >
+
+                    <div class="empty-icon">
+                        🔎
+                    </div>
+
+                    <h3>
+                        No stays found
+                    </h3>
+
+                    <p>
+                        Try changing your location, pet type,
+                        or price range.
+                    </p>
+
+                    <button
+                        class="primary-button"
+                        id="emptyClearButton"
+                        type="button"
+                    >
+                        Reset search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             HOW IT WORKS
+        ========================== -->
+
+        <section
+            class="how-section"
+            id="how-it-works"
+        >
+
+            <div class="section-container">
+
+                <div class="center-heading">
+
+                    <span class="eyebrow">
+                        Simple process
+                    </span>
+
+                    <h2>
+                        Your pet's next stay,
+                        without the stress.
+                    </h2>
+
+                    <p>
+                        PetNest keeps the entire experience simple,
+                        transparent and pet-first.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+
+                        <span class="step-number">
+                            01
+                        </span>
+
+                        <div class="step-icon">
+                            🔍
+                        </div>
+
+                        <h3>
+                            Find a stay
+                        </h3>
+
+                        <p>
+                            Search verified pet-friendly homes
+                            based on your location and pet.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <span class="step-number">
+                            02
+                        </span>
+
+                        <div class="step-icon">
+                            💬
+                        </div>
+
+                        <h3>
+                            Review the details
+                        </h3>
+
+                        <p>
+                            Check pricing, amenities, reviews
+                            and host information before choosing.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <span class="step-number">
+                            03
+                        </span>
+
+                        <div class="step-icon">
+                            🏠
+                        </div>
+
+                        <h3>
+                            Book the stay
+                        </h3>
+
+                        <p>
+                            Select your dates and send your
+                            booking request.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             SAFETY
+        ========================== -->
+
+        <section
+            class="safety-section"
+            id="safety"
+        >
+
+            <div class="section-container safety-layout">
+
+                <div class="safety-content">
+
+                    <span class="eyebrow">
+                        Safety first
+                    </span>
+
+                    <h2>
+                        Because trust matters
+                        when it's your pet.
+                    </h2>
+
+                    <p>
+                        PetNest is designed around transparency.
+                        You choose the stay, see the details,
+                        and decide who you want to contact.
+                    </p>
+
+
+                    <div class="safety-list">
+
+                        <div class="safety-item">
+
+                            <span>✓</span>
+
+                            <div>
+                                <strong>
+                                    Transparent profiles
+                                </strong>
+
+                                <p>
+                                    No hidden host assignment.
+                                    You choose your stay.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="safety-item">
+
+                            <span>✓</span>
+
+                            <div>
+                                <strong>
+                                    Clear pricing
+                                </strong>
+
+                                <p>
+                                    See the nightly rate before
+                                    making your decision.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="safety-item">
+
+                            <span>✓</span>
+
+                            <div>
+                                <strong>
+                                    Your choice
+                                </strong>
+
+                                <p>
+                                    PetNest never silently assigns
+                                    a host or waiting-list member.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="safety-visual">
+
+                    <div class="security-orb">
+                        🛡️
+                    </div>
+
+                    <div class="security-ring ring-one"></div>
+                    <div class="security-ring ring-two"></div>
+
+                    <div class="security-card">
+
+                        <strong>
+                            PetNest
+                        </strong>
+
+                        <span>
+                            Built around trust
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             HOST CTA
+        ========================== -->
+
+        <section class="host-section">
+
+            <div class="section-container">
+
+                <div class="host-card">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Have a pet-friendly home?
+                        </span>
+
+                        <h2>
+                            Turn your extra space
+                            into a safe pet stay.
+                        </h2>
+
+                        <p>
+                            Create your own listing and decide
+                            what kind of pets you can welcome.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="primary-button"
+                        id="openHostButtonBottom"
+                        type="button"
+                    >
+                        Become a host
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="section-container footer-grid">
+
+            <div>
+
+                <a href="#home" class="brand footer-brand">
+
+                    <span class="brand-mark">
+                        🐾
+                    </span>
+
+                    <span>
+                        <strong>PetNest</strong>
+                        <small>Stay. Safe. Loved.</small>
+                    </span>
+
+                </a>
+
+                <p>
+                    A better home away from home
+                    for your pet.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Explore
+                </h4>
+
+                <a href="#explore">
+                    Find a stay
+                </a>
+
+                <a href="#map-section">
+                    Map
+                </a>
+
+                <a href="#how-it-works">
+                    How it works
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    PetNest
+                </h4>
+
+                <a href="#safety">
+                    Safety
+                </a>
+
+                <button
+                    class="footer-action"
+                    id="listPetButton"
+                    type="button"
+                >
+                    List your pet
+                </button>
+
+                <button
+                    class="footer-action"
+                    id="footerHostButton"
+                    type="button"
+                >
+                    Become a host
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="section-container">
+
+                <span>
+                    © <span id="currentYear"></span>
+                    PetNest
+                </span>
+
+                <span>
+                    Built for happier pets.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================
+         LISTING MODAL
+    ========================== -->
+
+    <div
+        class="modal-overlay"
+        id="listingModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="listingModalTitle"
+        >
+
+            <button
+                class="modal-close"
+                data-close-modal="listingModal"
+                type="button"
+            >
+                ×
+            </button>
+
+
+            <div id="listingModalContent">
+            </div>
+
+        </div>
+
     </div>
-  </header>
 
-  <!-- Main Content Container -->
-  <main class="container">
-    
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-content">
-        <span class="hero-badge">🐾 Trusted Pet Home Stays</span>
-        <h1>A second home <span>for your best friend.</span></h1>
-        <p>Find trusted local families who care for your pets in a comfortable home environment.</p>
-        <div class="hero-buttons">
-          <a href="#search" class="btn btn-primary">Find a Pet Host</a>
-          <a href="#" class="btn btn-secondary">Become a Host</a>
-        </div>
-      </div>
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Dog enjoying a home stay">
-      </div>
-    </section>
 
-    <!-- Interactive Search Bar Component -->
-    <section id="search" class="search-box">
-      <form id="mainSearchForm" class="search-form">
-        <div class="form-group">
-          <label for="searchLocation">Location</label>
-          <input type="text" id="searchLocation" placeholder="e.g. Kolkata">
-        </div>
-        <div class="form-group">
-          <label for="searchCheckIn">Check-in</label>
-          <input type="date" id="searchCheckIn">
-        </div>
-        <div class="form-group">
-          <label for="searchPetType">Pet Type</label>
-          <select id="searchPetType">
-            <option value="">All Pets</option>
-            <option value="Dogs">Dog</option>
-            <option value="Cats">Cat</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="searchMaxPrice">Max Budget (₹/night)</label>
-          <input type="number" id="searchMaxPrice" placeholder="e.g. 1000">
-        </div>
-        <button type="submit" class="btn btn-primary">🔍 Search</button>
-      </form>
-    </section>
 
-    <!-- Dynamic Search Results Section -->
-    <section class="search-results-section">
-      <h2 class="section-title">Available Pet Hosts</h2>
-      <div id="hostResultsGrid" class="grid grid-cols-4">
-        <!-- Rendered dynamically by js/app.js -->
-      </div>
-    </section>
+    <!-- =========================
+         BOOKING MODAL
+    ========================== -->
 
-  </main>
+    <div
+        class="modal-overlay"
+        id="bookingModal"
+        aria-hidden="true"
+    >
 
-  <!-- Application Logic Injection -->
-  <script src="data.js"></script>
-  <script src="search.js"></script>
-  <script src="app.js"></script>
+        <div
+            class="modal small-modal"
+            role="dialog"
+            aria-modal="true"
+        >
+
+            <button
+                class="modal-close"
+                data-close-modal="bookingModal"
+                type="button"
+            >
+                ×
+            </button>
+
+
+            <span class="modal-eyebrow">
+                Booking request
+            </span>
+
+            <h2>
+                Request this stay
+            </h2>
+
+            <p
+                class="modal-selected-name"
+                id="bookingListingName"
+            >
+            </p>
+
+
+            <form id="bookingForm">
+
+                <input
+                    type="hidden"
+                    id="bookingListingId"
+                >
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="bookingName">
+                            Your name
+                        </label>
+
+                        <input
+                            id="bookingName"
+                            required
+                            placeholder="Your name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="bookingPet">
+                            Pet name
+                        </label>
+
+                        <input
+                            id="bookingPet"
+                            required
+                            placeholder="Pet name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="bookingStart">
+                            Check-in
+                        </label>
+
+                        <input
+                            type="date"
+                            id="bookingStart"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="bookingEnd">
+                            Check-out
+                        </label>
+
+                        <input
+                            type="date"
+                            id="bookingEnd"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary-button full-button"
+                    type="submit"
+                >
+                    Send booking request
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         HOST MODAL
+    ========================== -->
+
+    <div
+        class="modal-overlay"
+        id="hostModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+        >
+
+            <button
+                class="modal-close"
+                data-close-modal="hostModal"
+                type="button"
+            >
+                ×
+            </button>
+
+
+            <span class="modal-eyebrow">
+                Become a host
+            </span>
+
+            <h2>
+                Create your own stay
+            </h2>
+
+            <p>
+                Your listing will only be created after
+                you submit this form.
+            </p>
+
+
+            <form id="hostForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="hostName">
+                            Your name
+                        </label>
+
+                        <input
+                            id="hostName"
+                            required
+                            placeholder="Enter your name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="hostCity">
+                            City / area
+                        </label>
+
+                        <input
+                            id="hostCity"
+                            required
+                            placeholder="e.g. Pune"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="hostPetType">
+                            Pets accepted
+                        </label>
+
+                        <select id="hostPetType" required>
+
+                            <option value="">
+                                Select
+                            </option>
+
+                            <option value="dog">
+                                Dogs
+                            </option>
+
+                            <option value="cat">
+                                Cats
+                            </option>
+
+                            <option value="bird">
+                                Birds
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="hostPrice">
+                            Price / night
+                        </label>
+
+                        <input
+                            type="number"
+                            id="hostPrice"
+                            min="1"
+                            required
+                            placeholder="₹"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="hostDescription">
+                        About your stay
+                    </label>
+
+                    <textarea
+                        id="hostDescription"
+                        required
+                        placeholder="Describe the space..."
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    class="primary-button full-button"
+                    type="submit"
+                >
+                    Publish my stay
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         PET MODAL
+    ========================== -->
+
+    <div
+        class="modal-overlay"
+        id="petModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="modal small-modal"
+            role="dialog"
+            aria-modal="true"
+        >
+
+            <button
+                class="modal-close"
+                data-close-modal="petModal"
+                type="button"
+            >
+                ×
+            </button>
+
+
+            <span class="modal-eyebrow">
+                Your pet
+            </span>
+
+            <h2>
+                Add your pet
+            </h2>
+
+            <p>
+                Add your pet details so you can use them
+                when requesting a stay.
+            </p>
+
+
+            <form id="petForm">
+
+                <div class="form-group">
+
+                    <label for="petName">
+                        Pet name
+                    </label>
+
+                    <input
+                        id="petName"
+                        required
+                        placeholder="e.g. Bruno"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="petType">
+                        Pet type
+                    </label>
+
+                    <select id="petType" required>
+
+                        <option value="">
+                            Select pet type
+                        </option>
+
+                        <option value="dog">
+                            Dog
+                        </option>
+
+                        <option value="cat">
+                            Cat
+                        </option>
+
+                        <option value="bird">
+                            Bird
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    class="primary-button full-button"
+                    type="submit"
+                >
+                    Save pet
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    >
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">
+            Done
+        </span>
+    </div>
+
+
+
+    <!-- Leaflet -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+
+    <!-- Application -->
+    <script src="data.js"></script>
+    <script src="search.js"></script>
+    <script src="app.js"></script>
+
 </body>
 </html>
